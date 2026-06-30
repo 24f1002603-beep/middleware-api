@@ -49,7 +49,7 @@ async def rate_limit(request: Request, call_next):
     )
 
     if len(history) >= limit:
-        # If rate-limited, we return early but STYLL include the X-Request-ID header
+        # If rate-limited, we return early but STILL include the X-Request-ID header
         return JSONResponse(
             status_code=429,
             content={"detail": "Rate limit exceeded"},
